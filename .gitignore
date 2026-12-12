@@ -1,0 +1,23 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+PrecompiledWeb/
+
+# Local SQL Server Express LocalDB files (schema is in SQLQuery1.sql)
+App_Data/*.mdf
+App_Data/*.ldf
+
+# OS files
+Thumbs.db
+.DS_Store

@@ -1,0 +1,339 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="YourBlogs.MasterPage" %>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YOURBLOGS</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(-45deg, #020617, #1e1b4b, #0f172a, #1e293b);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .text-muted {
+            color: #94a3b8 !important;
+        }
+
+        /* Glassmorphism Card (Global) */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Dark Form Controls */
+        .form-control {
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            color: #f8fafc;
+        }
+        
+        .form-control:focus {
+            background-color: rgba(15, 23, 42, 0.9);
+            border-color: #6366f1;
+            color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+        }
+
+        .form-control::placeholder {
+            color: #64748b;
+        }
+
+        /* Primary Button Gradient */
+        .btn-primary {
+            background: linear-gradient(45deg, #4f46e5, #6366f1);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #4338ca, #4f46e5);
+            transform: translateY(-1px);
+        }
+
+        /* Premium Glass Navbar */
+        .navbar-premium {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        /* Pill Search Bar */
+        .search-container-premium {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 50px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .search-container-premium:focus-within {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+            transform: scale(1.02);
+        }
+
+        .search-input-premium {
+            background: transparent !important;
+            border: none !important;
+            color: white !important;
+            padding: 0.6rem 1rem !important;
+            box-shadow: none !important;
+        }
+
+        .voice-btn-premium {
+            background: transparent;
+            border: none;
+            color: #818cf8;
+            padding: 0 1.25rem;
+            transition: color 0.2s;
+        }
+
+        .voice-btn-premium:hover {
+            color: #6366f1;
+        }
+
+        /* User Menu Polish */
+        .user-action-btn {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            color: #94a3b8;
+            transition: all 0.2s;
+        }
+
+        .user-action-btn:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: #6366f1;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-link {
+            transition: color 0.2s;
+        }
+        .nav-link:hover {
+            color: #6366f1 !important;
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- Animated Background Elements -->
+        <div class="animated-bg"></div>
+        <div class="overlay"></div>
+
+        <nav class="navbar navbar-expand-lg sticky-top navbar-dark navbar-premium py-3">
+            <div class="container">
+                <a class="navbar-brand fw-bold d-flex align-items-center" href="~/Default.aspx" runat="server">
+                    <div class="bg-primary bg-opacity-10 p-2 rounded-3 me-2">
+                        <i class="fa-solid fa-feather-pointed text-primary"></i>
+                    </div>
+                    <span class="ls-tight">YOURBLOGS</span>
+                </a>
+                
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <!-- Premium Search Bar -->
+                    <div class="mx-auto d-none d-lg-block w-100 px-lg-4" style="animation: fadeIn 1s ease;">
+                        <div class="search-container-premium d-flex align-items-center mx-auto">
+                            <i class="fa-solid fa-magnifying-glass ms-3 text-muted small"></i>
+                            <input type="text" id="voiceSearchInput" class="form-control search-input-premium shadow-none" placeholder="Search stories, topics, authors..." />
+                            <div class="vr bg-secondary opacity-25 my-2" style="height: 20px;"></div>
+                            <button class="voice-btn-premium" type="button" id="btnVoiceSearch" title="Voice Search">
+                                <i class="fa-solid fa-microphone" id="voiceIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ms-auto d-flex align-items-center gap-3 mt-3 mt-lg-0">
+                        <asp:Panel ID="pnlLoggedOut" runat="server" CssClass="d-flex gap-2">
+                            <a href="~/all/register.aspx" runat="server" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm">Join Now</a>
+                            <a href="~/login.aspx" runat="server" class="btn btn-outline-light rounded-pill px-4 border-secondary text-white-50">Log In</a>
+                        </asp:Panel>
+
+                        <asp:Panel ID="pnlLoggedIn" runat="server" CssClass="d-flex align-items-center gap-2">
+                            <div class="d-flex align-items-center me-3 d-none d-xl-flex">
+                                <div class="bg-success bg-opacity-10 p-2 rounded-circle me-2" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fa-regular fa-circle-user text-success"></i>
+                                </div>
+                                <div>
+                                    <div class="text-white small fw-bold" style="line-height: 1;"><asp:Label ID="lblUser" runat="server"></asp:Label></div>
+                                    <div class="text-muted" style="font-size: 0.7rem;">Dashboard</div>
+                                </div>
+                            </div>
+
+                            <a href="~/explore.aspx" runat="server" class="user-action-btn" title="Explore">
+                                <i class="fa-solid fa-compass"></i>
+                            </a>
+                            
+                            <a href="~/addblog.aspx" runat="server" class="btn btn-primary rounded-pill px-4 shadow-sm fw-bold">
+                                <i class="fa-solid fa-plus me-1"></i> New
+                            </a>
+                            
+                            <a href="~/changeprofile.aspx" runat="server" class="user-action-btn" title="Settings">
+                                <i class="fa-solid fa-gear"></i>
+                            </a>
+
+                            <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click" CssClass="btn btn-danger-soft user-action-btn border-danger border-opacity-25" title="Logout">
+                                <i class="fa-solid fa-right-from-bracket text-danger"></i>
+                            </asp:LinkButton>
+                        </asp:Panel>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container my-5 flex-grow-1 position-relative" style="z-index: 1;">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+        </div>
+
+        <!-- Modern Footer -->
+        <footer class="footer mt-auto py-5" style="background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,0.05);">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="brand-logo mb-3 text-white fs-4 fw-bold">
+                            <i class="fa-solid fa-feather-pointed me-2 text-primary"></i>YOURBLOGS
+                        </div>
+                        <p class="text-muted" style="max-width: 400px;">
+                            Empowering creators to share their voices with the world through a premium, distraction-free writing experience.
+                        </p>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <h6 class="fw-bold mb-3 text-white">Community</h6>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="footer-link text-decoration-none small py-1 d-block">Creators</a></li>
+                            <li><a href="#" class="footer-link text-decoration-none small py-1 d-block">Guidelines</a></li>
+                            <li><a href="#" class="footer-link text-decoration-none small py-1 d-block">Support</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <h6 class="fw-bold mb-3 text-white">Legal</h6>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="footer-link text-decoration-none small py-1 d-block">Privacy</a></li>
+                            <li><a href="#" class="footer-link text-decoration-none small py-1 d-block">Terms</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="border-secondary opacity-25 my-4" />
+                <div class="text-center text-muted small">
+                    &copy; <%: DateTime.Now.Year %> YOURBLOGS. All rights reserved.
+                </div>
+            </div>
+        </footer>
+
+        <style>
+            .footer-link {
+                color: #94a3b8;
+                transition: color 0.2s;
+            }
+            .footer-link:hover {
+                color: #6366f1;
+            }
+        </style>
+
+        <!-- Voice Search Script -->
+        <script>
+            const voiceSearchInput = document.getElementById('voiceSearchInput');
+            const btnVoiceSearch = document.getElementById('btnVoiceSearch');
+            const voiceIcon = document.getElementById('voiceIcon');
+
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                const recognition = new SpeechRecognition();
+
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+
+                btnVoiceSearch.onclick = () => {
+                    recognition.start();
+                    voiceIcon.classList.replace('fa-microphone', 'fa-circle-dot');
+                    voiceIcon.classList.add('text-danger');
+                    voiceIcon.classList.remove('text-primary');
+                };
+
+                recognition.onresult = (event) => {
+                    const transcript = event.results[event.results.length - 1][0].transcript;
+                    voiceSearchInput.value = transcript;
+                    // Trigger search or redirect
+                    window.location.href = 'explore.aspx?q=' + encodeURIComponent(transcript);
+                };
+
+                recognition.onend = () => {
+                    voiceIcon.classList.replace('fa-circle-dot', 'fa-microphone');
+                    voiceIcon.classList.remove('text-danger');
+                    voiceIcon.classList.add('text-primary');
+                };
+
+                recognition.onerror = () => {
+                    recognition.stop();
+                };
+
+                // Normal search on Enter
+                voiceSearchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        window.location.href = 'explore.aspx?q=' + encodeURIComponent(voiceSearchInput.value);
+                    }
+                });
+            } else {
+                btnVoiceSearch.style.display = 'none';
+            }
+        </script>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </form>
+</body>
+</html>
